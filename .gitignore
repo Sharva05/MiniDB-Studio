@@ -1,0 +1,11 @@
+/minidb
+/minidb.exe
+build/
+*.db
+*.db.tmp
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc
+.Rhistory
+__MACOSX/

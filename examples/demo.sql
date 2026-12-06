@@ -1,0 +1,13 @@
+CREATE TABLE students (id INT PRIMARY KEY, name TEXT, age INT);
+INSERT INTO students VALUES (1, 'Rahul', 21);
+INSERT INTO students VALUES (2, 'Priya', 20);
+INSERT INTO students VALUES (3, 'Arjun', 22);
+SELECT * FROM students;
+SELECT * FROM students WHERE id = 2;
+UPDATE students SET age = 23 WHERE id = 2;
+DELETE FROM students WHERE id = 1;
+SELECT * FROM students;
+CREATE TABLE courses (code INT PRIMARY KEY, title TEXT);
+INSERT INTO courses VALUES (101, 'Database Systems');
+SHOW TABLES;
+EXIT;

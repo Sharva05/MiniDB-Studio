@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiniDB Studio | Query workspace</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="10" rx="12" ry="5"/><path d="M8 10v20c0 7 24 7 24 0V10M8 20c0 7 24 7 24 0"/></svg></div><div><h1>MiniDB <span>Studio</span></h1><p>DATABASE WORKSPACE / C++17</p></div></div>
+  <div class="connection"><span id="status-dot" class="dot"></span><span id="connection">Connecting</span><span class="version">LOCAL ENGINE</span></div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-heading"><h2>Explorer</h2><button id="refresh" class="icon-btn" title="Refresh schema" aria-label="Refresh schema">↻</button></div>
+    <p class="eyebrow">TABLE CATALOG</p>
+    <div id="schema" aria-live="polite"><p class="muted">Loading schema…</p></div>
+    <div class="side-rule"></div>
+    <p class="eyebrow">QUERY EXAMPLES</p>
+    <div id="examples" class="examples"></div>
+    <div class="sidebar-footer"><strong>Built from scratch</strong><p>Custom parser, hash index and file snapshots. No external database.</p></div>
+  </aside>
+  <main>
+    <div class="workspace-heading"><div><p class="eyebrow accent">QUERY WORKBENCH</p><h2>Explore your database</h2><p class="muted">Execute SQL-like statements and inspect how the engine retrieves data.</p></div><button id="benchmark" class="secondary">Run benchmark</button></div>
+    <section class="panel editor-panel" aria-label="SQL editor">
+      <div class="panel-heading"><div class="tab"><span class="file-icon">SQL</span> query.sql</div><span class="muted small">One statement at a time</span></div>
+      <div class="editor"><span class="line-number" aria-hidden="true">1</span><textarea id="query" aria-label="SQL query" spellcheck="false" autocapitalize="off">SELECT * FROM students WHERE id = 2;</textarea></div>
+      <div class="toolbar"><button id="run" class="primary">▶ Run query</button><button id="explain" class="secondary">Explain plan</button><button id="clear" class="text-btn">Clear</button><span class="shortcut">⌘ / Ctrl + Enter</span></div>
+    </section>
+    <div class="metrics" aria-label="Query metrics">
+      <div class="metric"><span>ENGINE TIME</span><strong id="execution">—</strong><small>Parsing + execution</small></div>
+      <div class="metric"><span>ROWS RETURNED / AFFECTED</span><strong id="row-count">—</strong><small id="table-count">Awaiting query</small></div>
+      <div class="metric"><span>ROW VISITS</span><strong id="scanned">—</strong><small id="probes">Awaiting query</small></div>
+      <div class="metric"><span>ACCESS METHOD</span><strong id="method" class="method">—</strong><small id="save-time">Snapshot write: —</small></div>
+    </div>
+    <div id="notice" class="notice" role="status">Run a query to inspect the actual engine response.</div>
+    <div class="output-grid">
+      <section class="panel results-panel"><div class="panel-heading"><h3>Query results</h3><div class="result-actions"><span id="result-count" class="muted small">No query yet</span><button id="export" class="text-btn" title="Export the displayed rows" disabled>Export CSV</button></div></div><div id="results" class="results"><div class="empty">Results will appear here.</div></div></section>
+      <section class="panel plan-panel"><div class="panel-heading"><h3>Execution plan</h3><span class="muted small">Rule-based</span></div><div id="plan" class="plan"><div class="empty">Choose Run query or Explain plan.</div></div></section>
+    </div>
+    <section class="panel benchmark-panel" id="benchmark-panel">
+      <div class="panel-heading"><div><h3>Index performance lab</h3><p class="muted small">2,000 identical random successful lookups per dataset</p></div><span class="label">LIVE MEASUREMENTS</span></div>
+      <div id="bench-results" class="bench-results"><div class="empty">Run the benchmark to compare linear scans and hash-indexed lookups using your machine.</div></div>
+    </section>
+    <footer>Educational engine · SQL subset only · single database worker · not production-grade</footer>
+  </main>
+</div>
+</body>
+</html>
